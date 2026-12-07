@@ -31,30 +31,40 @@ class SpeakClient(Node):
 
         self.subscription  # prevent unused variable warning
 
+
+
     def listener_callback(self, msg):
 
         # Display the recognized words.
         self.get_logger().info('I heard tgk: "%s"' % msg.data)
 
-        # Send the recognized words to the speak service.
-        response = self.send_request('I heard: "%s"' % msg.data)
-
-        # Display the service response.
-        self.get_logger().info('I got tgk: "%s"' % response)
+        # Send a request without blocking the callback.
+        self.send_request('I heard: "%s"' % msg.data)
 
     def send_request(self, text):
 
-        # Store the text in the service request.
-        self.req.words = text
+        # Create a new service request.
+        request = Speak.Request()
+        request.words = text
 
         # Send the request asynchronously.
-        self.future = self.cli.call_async(self.req)
+        self.future = self.cli.call_async(request)
 
-        # Wait until the service returns a response.
-        rclpy.spin_until_future_complete(self, self.future)
+        # Process the response when it becomes available.
+        self.future.add_done_callback(self.response_callback)
 
-        # Return the response from the service.
-        return self.future.result()
+    def response_callback(self, future):
+
+        try:
+            # Get the completed service response.
+            response = future.result()
+
+            self.get_logger().info(
+                'I got tgk: "%s"' % response.response)
+
+        except Exception as e:
+            self.get_logger().error(
+                'Service call failed: %s' % str(e))
 
 
 def main(args=None):
