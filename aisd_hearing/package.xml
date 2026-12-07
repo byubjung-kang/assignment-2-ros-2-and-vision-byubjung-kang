@@ -3,9 +3,16 @@
 <package format="3">
   <name>aisd_hearing</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="kimsang7046@gmail.com">aisd</maintainer>
+  <description>ROS 2 package for audio recording and speech recognition</description>
+  <maintainer email="kang0096@algonquinlive.com">byubjung kang</maintainer>
   <license>TODO: License declaration</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>python3-pyaudio</depend>
+  <depend>portaudio19-dev</depend>
+  <depend>python3-pip</depend>
+  <depend>aisd_msgs</depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
